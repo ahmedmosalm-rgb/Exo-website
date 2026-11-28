@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d263e">
+<meta name="description" content="الكتالوج الطبي التفاعلي للمنتجات والبروشورات ومعارض الملفات والصور.">
+<title>Medical Products Catalog | الكتالوج الطبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d263e; --navy2:#163d5c; --teal:#2ca59a;
+  --ink:#1a2b3c; --muted:#64748b; --line:#e2e8f0; --paper:#f4f7fa; --white:#ffffff;
+  --shadow:0 12px 32px rgba(13,38,62,.08);
+  --shadow-hover:0 20px 40px rgba(13,38,62,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Cairo','Plus Jakarta Sans',sans-serif; line-height:1.6;
+}
+a{color:inherit; text-decoration:none}
+button,input{font:inherit}
+.shell{width:min(1200px,calc(100% - 36px)); margin-inline:auto}
+
+/* Hero Section */
+.hero-wrap{
+  position:relative; overflow:hidden;
+  background:radial-gradient(circle at 15% 20%, #1e567a 0%, #0d263e 75%);
+  color:white; padding:22px 0 88px;
+}
+.hero-wrap:before{
+  content:""; position:absolute; width:520px; height:520px;
+  border-radius:50%; background:radial-gradient(circle, rgba(44,165,154,.18), transparent 70%);
+  left:-120px; top:-180px; pointer-events:none;
+}
+.nav,.hero{position:relative; z-index:2}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:16px}
+.brand{display:flex; align-items:center; gap:12px; font-weight:800; font-size:17px}
+.brandmark{
+  width:44px; height:44px; border-radius:14px;
+  background:linear-gradient(135deg, var(--teal), #1d7a8c);
+  display:grid; place-items:center; font-size:22px; box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+.brand small{display:block; font-size:10px; color:#9ec5db; letter-spacing:1.8px; font-weight:600}
+.lang{
+  border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.1);
+  backdrop-filter:blur(8px); color:white; border-radius:30px;
+  padding:7px 16px; font-size:13px; font-weight:600; cursor:pointer; transition:.2s;
+}
+.lang:hover{background:rgba(255,255,255,.2)}
+
+.hero{padding-top:46px; max-width:760px}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(44,165,154,.18); border:1px solid rgba(44,165,154,.35);
+  color:#8ff0e6; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700;
+}
+h1{font-size:clamp(28px,4.5vw,44px); line-height:1.25; margin:14px 0 12px; font-weight:800}
+.hero p{max-width:620px; color:#cbdbe6; margin:0; font-size:15px}
+
+/* Search & Filter Bar */
+main{position:relative; margin-top:-42px; padding-bottom:64px; z-index:3}
+.controls-box{
+  background:var(--white); border:1px solid var(--line); border-radius:20px;
+  box-shadow:var(--shadow); padding:16px;
+}
+.search-row{
+  display:flex; align-items:center; gap:12px;
+  background:var(--paper); border:1px solid var(--line);
+  border-radius:14px; padding:6px 14px; transition:.2s;
+}
+.search-row:focus-within{border-color:var(--teal); background:white; box-shadow:0 0 0 3px rgba(44,165,154,.15)}
+.search-icon{font-size:20px; color:var(--teal)}
+.search-row input{
+  border:0; outline:0; flex:1; min-width:0; background:transparent;
+  color:var(--ink); font-size:15px; padding:6px 0;
+}
+.clear-btn{
+  display:none; border:0; background:#e2e8f0; color:var(--ink);
+  width:24px; height:24px; border-radius:50%; cursor:pointer; font-size:12px;
+}
+.filter-pills{
+  display:flex; gap:8px; overflow-x:auto; padding-top:14px;
+  scrollbar-width:none; -ms-overflow-style:none;
+}
+.filter-pills::-webkit-scrollbar{display:none}
+.pill{
+  border:1px solid var(--line); background:var(--white); color:var(--muted);
+  border-radius:30px; padding:7px 16px; font-size:13px; font-weight:700;
+  white-space:nowrap; cursor:pointer; transition:.2s;
+}
+.pill:hover{border-color:var(--navy2); color:var(--navy)}
+.pill.active{background:var(--navy); color:white; border-color:var(--navy)}
+
+/* Results Header */
+.results-bar{
+  display:flex; justify-content:space-between; align-items:center;
+  margin:26px 0 16px; gap:12px; flex-wrap:wrap;
+}
+.results-bar h2{margin:0; font-size:20px; color:var(--navy)}
+.count-badge{
+  background:#e2ecf4; color:var(--navy); font-size:12px; font-weight:700;
+  padding:5px 12px; border-radius:20px;
+}
+
+/* Products Grid */
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+.p-card{
+  background:var(--white); border:1px solid var(--line); border-radius:20px;
+  overflow:hidden; display:flex; flex-direction:column;
+  box-shadow:0 4px 16px rgba(13,38,62,.04); transition:transform .25s, box-shadow .25s;
+}
+.p-card:hover{transform:translateY(-5px); box-shadow:var(--shadow-hover)}
+
+.p-media{
+  position:relative; height:200px; background:linear-gradient(145deg,#eef4f8,#dce7ef);
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.p-media img{width:100%; height:100%; object-fit:cover; transition:transform .4s}
+.p-card:hover .p-media img{transform:scale(1.05)}
+.cat-tag{
+  position:absolute; top:12px; right:12px;
+  background:rgba(13,38,62,.88); backdrop-filter:blur(6px);
+  color:white; font-size:11px; font-weight:700; padding:5px 12px; border-radius:20px;
+}
+html[dir="ltr"] .cat-tag{right:auto; left:12px}
+
+.p-body{padding:18px 20px; flex:1; display:flex; flex-direction:column}
+.p-en{font-size:11px; font-weight:800; color:var(--teal); letter-spacing:.5px; text-transform:uppercase}
+.p-title{font-size:18px; font-weight:800; color:var(--navy); margin:2px 0 8px; line-height:1.35}
+.p-desc{font-size:13px; color:var(--muted); margin:0 0 16px; flex:1}
+
+/* الأزرار الأساسية: البروشور + معرض الملفات والصور */
+.main-btns{
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+  margin-bottom:8px;
+}
+.btn-brochure{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  background:var(--navy); color:white; border-radius:11px;
+  padding:10px 10px; font-size:12.5px; font-weight:700;
+  cursor:pointer; border:0; transition:.2s;
+}
+.btn-brochure:hover{background:var(--teal)}
+
+.btn-gallery{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  background:#eef6f9; color:var(--navy); border:1px solid #cce0ec; border-radius:11px;
+  padding:10px 10px; font-size:12.5px; font-weight:700;
+  cursor:pointer; transition:.2s;
+}
+.btn-gallery:hover{background:#dcecf5; border-color:#9fc6de}
+
+.btn-wa{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  width:100%; border-radius:11px; border:1px solid #cfe3d8; background:#f2fbf6;
+  color:#157347; padding:8px 12px; font-size:12px; font-weight:700;
+  cursor:pointer; transition:.2s;
+}
+.btn-wa:hover{background:#25d366; color:white; border-color:#25d366}
+
+/* Modal Preview */
+.modal{
+  position:fixed; inset:0; background:rgba(10,25,41,.75); backdrop-filter:blur(4px);
+  display:none; align-items:center; justify-content:center; padding:16px; z-index:99;
+}
+.modal.open{display:flex}
+.modal-box{
+  background:white; width:min(900px,100%); height:min(88vh,760px);
+  border-radius:20px; overflow:hidden; display:flex; flex-direction:column;
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+.modal-head{
+  padding:14px 20px; background:var(--navy); color:white;
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+.modal-head h3{margin:0; font-size:15px}
+.modal-btns{display:flex; gap:8px}
+.m-btn{
+  border:0; border-radius:10px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;
+}
+.m-ext{background:var(--teal); color:white}
+.m-close{background:rgba(255,255,255,.15); color:white}
+.modal-frame{flex:1; width:100%; border:0; background:#f1f5f9}
+
+.empty{
+  display:none; text-align:center; padding:48px 20px;
+  background:white; border:1px dashed #cbd5e1; border-radius:20px; color:var(--muted);
+}
+footer{border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:12px; background:white}
+.foot{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px}
+
+@media(max-width:920px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding-top:32px}
+  .p-media{height:185px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero-wrap">
+  <div class="shell">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brandmark">✚</div>
+        <div>MEDICAL CATALOG<small>PRODUCT PORTFOLIO</small></div>
+      </div>
+      <button class="lang" id="langBtn" type="button">English</button>
+    </nav>
+    <section class="hero">
+      <div class="eyebrow" id="eyebrow">الكتالوج التسويقي والعلمي المتكامل</div>
+      <h1 id="heroTitle">استكشف منتجاتنا وبروشوراتنا ومعارض الملفات</h1>
+      <p id="heroText">ابحث باسم المنتج أو التخصص، وافتح البروشور أو معرض الملفات والصور مباشرة وشاركها مع الأطباء بضغطة واحدة.</p>
+    </section>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="controls-box">
+    <div class="search-row">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="ابحث باسم المنتج أو التخصص...">
+      <button class="clear-btn" id="clearBtn" type="button" title="مسح البحث">✕</button>
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" data-cat="all">الكل</button>
+      <button class="pill" data-cat="derm">الجلدية والتجميل</button>
+      <button class="pill" data-cat="gyn">النساء والتوليد</button>
+      <button class="pill" data-cat="ortho">العظام والمفاصل</button>
+      <button class="pill" data-cat="vascular">الأوعية الدموية</button>
+      <button class="pill" data-cat="skin">البشرة والعناية بها (Skincare)</button>
+    </div>
+  </div>
+
+  <div class="results-bar">
+    <h2 id="sectionTitle">جميع المنتجات والتخصصات</h2>
+    <span class="count-badge" id="countBadge">0 عنصر</span>
+  </div>
+
+  <section class="grid" id="productsGrid"></section>
+  <div class="empty" id="emptyState">لم يتم العثور على نتائج مطابقة لبحثك.</div>
+</main>
+
+<!-- نافذة معاينة البروشور -->
+<div class="modal" id="fileModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">معاينة البروشور</h3>
+      <div class="modal-btns">
+        <a id="modalExternal" class="m-btn m-ext" href="#" target="_blank" rel="noopener">فتح في نافذة مستقلة ↗</a>
+        <button class="m-btn m-close" id="closeModal" type="button">إغلاق ✕</button>
+      </div>
+    </div>
+    <iframe class="modal-frame" id="modalFrame" src=""></iframe>
+  </div>
+</div>
+
+<footer>
+  <div class="shell foot">
+    <span>© <span id="year"></span> Medical Products Catalog</span>
+    <span id="footNote">جميع البروشورات ومعارض الملفات والصور محدثة للأطباء والمختصين</span>
+  </div>
+</footer>
+
+<script>
+// =========================================================================
+// قاعدة البيانات: كل كارت فيه صورة + بروشور + معرض الملفات والصور
+// =========================================================================
+const CATALOG = [
+  {
+    id: 1,
+    category: "derm",
+    catAr: "الجلدية والتجميل",
+    catEn: "Dermatology & Aesthetics",
+    nameAr: "Cell HD Exo Smart Kit — الجلدية والتجميل",
+    nameEn: "Cell HD Exo Smart Kit — Dermatology",
+    descAr: "تطبيقات الإكسوزومات الذاتية لتجديد خلايا البشرة، نضارة الوجه، علاج الندبات وتساقط الشعر.",
+    descEn: "Autologous exosome applications for skin rejuvenation, scar revision, and hair restoration.",
+    image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80",
+    keywords: "exosome اكسوزوم جلدية تجميل شعر نضارة",
+    brochureUrl: "https://drive.google.com/file/d/1Jiw6P2pMinBmAqGL3oqphaStiyEe7XuR/view?usp=sharing",
+    galleryUrl: "https://drive.google.com/drive/folders/1hMx9y-vaK3VUV3-Cr3G1uJr3IR4Tys8V"
+  },
+  {
+    id: 2,
+    category: "gyn",
+    catAr: "النساء والتوليد",
+    catEn: "Gynecology & Obstetrics",
+    nameAr: "Cell HD Exo Smart Kit — النساء والتوليد",
+    nameEn: "Cell HD Exo Smart Kit — Gynecology",
+    descAr: "تطبيقات الطب التجديدي والإكسوزومات في تجديد الأنسجة وتحسين بطانة الرحم وصحة المرأة.",
+    descEn: "Regenerative exosome applications for tissue rejuvenation, endometrial support, and women's health.",
+    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80",
+    keywords: "exosome اكسوزوم نساء وتوليد بطانة الرحم تجديد",
+    brochureUrl: "https://drive.google.com/file/d/1OIgk1av3av-6_a5wkWftNjLmfpjotd7L/view?usp=drive_link",
+    galleryUrl: "https://drive.google.com/drive/folders/1mDUqvdDQV7fE9RsRNpAJPslTnZEe1pez"
+  },
+  {
+    id: 3,
+    category: "ortho",
+    catAr: "العظام والمفاصل",
+    catEn: "Orthopedics",
+    nameAr: "Cell HD Exo Smart Kit — العظام والمفاصل",
+    nameEn: "Cell HD Exo Smart Kit — Orthopedics",
+    descAr: "تحفيز التئام الغضاريف والأوتار والأربطة وتقليل التهابات وخشونة المفاصل.",
+    descEn: "Cartilage, tendon, and ligament repair support and joint inflammation reduction.",
+    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80",
+    keywords: "exosome اكسوزوم عظام مفاصل خشونة غضاريف اوتار",
+    brochureUrl: "https://drive.google.com/file/d/1yE2cn0LUxhLmMWoc_mhCwVO-LzUf3SKD/view?usp=drive_link",
+    galleryUrl: "https://drive.google.com/drive/folders/18jv-Ki7jNN1a2xIuop01dzJycVFLMHGv"
+  },
+  {
+    id: 4,
+    category: "vascular",
+    catAr: "الأوعية الدموية",
+    catEn: "Vascular",
+    nameAr: "Cell HD Exo Smart Kit — الأوعية الدموية",
+    nameEn: "Cell HD Exo Smart Kit — Vascular",
+    descAr: "دعم تكوين الأوعية الدموية الدقيقة، علاج الجروح المزمنة والقدم السكري وتحسين التروية.",
+    descEn: "Microvascular angiogenesis support, chronic wound healing, and diabetic foot care.",
+    image: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=700&q=80",
+    keywords: "exosome اكسوزوم اوعية دموية جروح قدم سكري تروية",
+    brochureUrl: "https://drive.google.com/drive/folders/1Pbe7M7BSYc2oUGGi5aGUF3PdhM5erx8n",
+    galleryUrl: "https://drive.google.com/drive/folders/1Pbe7M7BSYc2oUGGi5aGUF3PdhM5erx8n"
+  },
+  // === بطاقة واحدة شاملة لمنتجات SK Ceuticals ===
+  {
+    id: 5,
+    category: "skin",
+    catAr: "البشرة والعناية بها",
+    catEn: "Skincare",
+    nameAr: "SK Ceuticals — مجموعة العناية بالبشرة",
+    nameEn: "SK Ceuticals — Professional Skincare Line",
+    descAr: "تركيبات طبية متكاملة للتفتيح، علاج الكلف والتصبغات، ترميم حاجز البشرة والترطيب العميق.",
+    descEn: "Complete medical skincare formulations for brightening, pigmentation control, barrier repair, and deep hydration.",
+    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80",
+    keywords: "sk ceuticals بشرة تصبغات كلف تفتيح ترطيب ترميم سيروم كريم",
+    brochureUrl: "https://drive.google.com/file/d/16YiCkCt8Li7stXSbKvX0V0Edy3c7OIGI/view?usp=drive_link",
+    galleryUrl: "https://drive.google.com/drive/folders/1qWtfNcjemaA0vWcmwjT0dcWtvjQ16exC"
+  }
+];
+
+let currentCat = "all";
+let isEnglish = false;
+
+const grid = document.getElementById("productsGrid");
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+const countBadge = document.getElementById("countBadge");
+const emptyState = document.getElementById("emptyState");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function norm(str) {
+  return (str || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").trim();
+}
+
+function renderCatalog() {
+  const q = norm(searchInput.value);
+  clearBtn.style.display = q ? "block" : "none";
+
+  const filtered = CATALOG.filter(item => {
+    const matchCat = currentCat === "all" || item.category === currentCat;
+    const searchable = norm(`${item.nameAr} ${item.nameEn} ${item.catAr} ${item.catEn} ${item.descAr} ${item.descEn} ${item.keywords}`);
+    return matchCat && searchable.includes(q);
+  });
+
+  countBadge.textContent = isEnglish ? `${filtered.length} Items` : `${filtered.length} عنصر`;
+  emptyState.style.display = filtered.length ? "none" : "block";
+
+  grid.innerHTML = filtered.map(item => {
+    const title = isEnglish ? item.nameEn : item.nameAr;
+    const sub = isEnglish ? item.nameAr : item.nameEn;
+    const desc = isEnglish ? item.descEn : item.descAr;
+    const cat = isEnglish ? item.catEn : item.catAr;
+    const brochureLabel = isEnglish ? "📄 Brochure" : "📄 البروشور";
+    const galleryLabel = isEnglish ? "🖼️ Files & Media" : "🖼️ معرض الملفات والصور";
+    const waText = isEnglish ? "Share via WhatsApp" : "مشاركة عبر واتساب";
+
+    return `
+      <article class="p-card">
+        <div class="p-media">
+          <span class="cat-tag">${cat}</span>
+          <img src="${item.image}" alt="${title}" loading="lazy">
+        </div>
+        <div class="p-body">
+          <div class="p-en">${sub}</div>
+          <h3 class="p-title">${title}</h3>
+          <p class="p-desc">${desc}</p>
+
+          <div class="main-btns">
+            <button class="btn-brochure" onclick="openBrochure(${item.id})">${brochureLabel}</button>
+            <button class="btn-gallery" onclick="openGallery(${item.id})">${galleryLabel}</button>
+          </div>
+
+          <button class="btn-wa" onclick="shareItem(${item.id})">
+            <span>↗</span> ${waText}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function openBrochure(id) {
+  const item = CATALOG.find(x => x.id === id);
+  if (!item) return;
+
+  if (item.brochureUrl.includes("/folders/")) {
+    window.open(item.brochureUrl, "_blank", "noopener");
+    return;
+  }
+
+  const previewUrl = item.brochureUrl.replace("/view", "/preview");
+  document.getElementById("modalTitle").textContent = `${isEnglish ? item.nameEn : item.nameAr} — ${isEnglish ? "Brochure" : "البروشور"}`;
+  document.getElementById("modalExternal").href = item.brochureUrl;
+  document.getElementById("modalFrame").src = previewUrl;
+  document.getElementById("fileModal").classList.add("open");
+}
+
+function openGallery(id) {
+  const item = CATALOG.find(x => x.id === id);
+  if (!item) return;
+  window.open(item.galleryUrl, "_blank", "noopener");
+}
+
+document.getElementById("closeModal").addEventListener("click", () => {
+  document.getElementById("fileModal").classList.remove("open");
+  document.getElementById("modalFrame").src = "";
+});
+
+function shareItem(id) {
+  const item = CATALOG.find(x => x.id === id);
+  if (!item) return;
+  const msg = `*${item.nameAr}*\n${item.descAr}\n\n📄 البروشور:\n${item.brochureUrl}\n\n🖼️ معرض الملفات والصور:\n${item.galleryUrl}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}
+
+document.querySelectorAll(".pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    document.getElementById("sectionTitle").textContent = btn.textContent;
+    renderCatalog();
+  });
+});
+
+searchInput.addEventListener("input", renderCatalog);
+clearBtn.addEventListener("click", () => { searchInput.value = ""; renderCatalog(); searchInput.focus(); });
+
+document.getElementById("langBtn").addEventListener("click", () => {
+  isEnglish = !isEnglish;
+  document.documentElement.lang = isEnglish ? "en" : "ar";
+  document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+  document.getElementById("langBtn").textContent = isEnglish ? "العربية" : "English";
+  document.getElementById("eyebrow").textContent = isEnglish ? "INTEGRATED MARKETING & SCIENTIFIC CATALOG" : "الكتالوج التسويقي والعلمي المتكامل";
+  document.getElementById("heroTitle").textContent = isEnglish ? "Explore Our Products, Brochures & Media Galleries" : "استكشف منتجاتنا وبروشوراتنا ومعارض الملفات";
+  document.getElementById("heroText").textContent = isEnglish ? "Search by product or specialty, open the brochure or files & media gallery directly, and share with doctors in one click." : "ابحث باسم المنتج أو التخصص، وافتح البروشور أو معرض الملفات والصور مباشرة وشاركها مع الأطباء بضغطة واحدة.";
+  searchInput.placeholder = isEnglish ? "Search by product name or specialty..." : "ابحث باسم المنتج أو التخصص...";
+
+  const pillLabels = isEnglish
+    ? ["All", "Dermatology & Aesthetics", "Gynecology", "Orthopedics", "Vascular", "Skincare"]
+    : ["الكل", "الجلدية والتجميل", "النساء والتوليد", "العظام والمفاصل", "الأوعية الدموية", "البشرة والعناية بها (Skincare)"];
+  document.querySelectorAll(".pill").forEach((b, i) => b.textContent = pillLabels[i]);
+  document.getElementById("sectionTitle").textContent = document.querySelector(".pill.active").textContent;
+  renderCatalog();
+});
+
+renderCatalog();
+</script>
+</body>
+</html>
